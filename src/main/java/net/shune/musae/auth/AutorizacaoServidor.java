@@ -14,7 +14,7 @@ import java.nio.charset.StandardCharsets;
 
 public final class AutorizacaoServidor {
 
-    public static final String HOST_ESPERADO = "sp-15.magnohost.com.br";
+    public static final String IP_ESPERADO = "198.89.99.179";
     public static final int PORTA_ESPERADA = 25652;
 
     public static final boolean MODO_DESENVOLVIMENTO = false;
@@ -56,26 +56,13 @@ public final class AutorizacaoServidor {
             return;
         }
 
-        if (ipDetectado != null && hostCorresponde(ipDetectado)) {
+        if (ipDetectado != null && ipDetectado.equals(IP_ESPERADO)) {
             autorizado = true;
             sincronizarComTodos(servidor);
         } else {
             autorizado = false;
             MusaeMod.LOGGER.info("[Debug] Publico (" + ipDetectado + ")");
         }
-    }
-
-    private static boolean hostCorresponde(String ipDetectado) {
-        try {
-            for (java.net.InetAddress endereco : java.net.InetAddress.getAllByName(HOST_ESPERADO)) {
-                if (ipDetectado.equals(endereco.getHostAddress())) {
-                    return true;
-                }
-            }
-        } catch (Exception e) {
-            MusaeMod.LOGGER.info("[Debug] Falha ao resolver host (" + e.getMessage() + ")");
-        }
-        return false;
     }
 
     private static String consultarIpPublico() throws Exception {
